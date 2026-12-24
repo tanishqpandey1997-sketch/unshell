@@ -1,0 +1,193 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Unshell film 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#f5f5f7}canvas{display:block;width:100vw}</style><canvas id="c"></canvas>
+<script type="module">
+/* Every beat is here, on a 0.6 s pulse (100 bpm), so re-timing is one line. The same times drive plates.mjs and sound.py. */
+const B = { nerves: .9, nervesOut: 3.0, wipe: 3.3, first: 4.9, firstOut: 6.9, grow: 7.2, step: 8.7, stepOut: 10.9, watch: 11.7, watchOut: 13.05, inside: 14.4, ask: 15.5, askOut: 17.35, answer: 17.65, answerOut: 25.3, follow: 22, followOut: 25.3,
+  hall: 25.8, small: 26.3, smallOut: 28.3, levels: [27.6, 28.8, 30.0], build: 28.9, buildOut: 32.1, white: 32.5, said: 33.4, doubt: 35.15, swap: 35.75, better: 36.2, betterOut: 38.95, dim: 39.3, off: 40.2, offOut: 42.1, stage: 42.6, real: 43.4, realOut: 45.6, wide: 45.9, page: 48.6, dot: 49.35, logo: 49.8, lock: 50.7, line: 51.3, button: 51.6, url: 51.9, end: 54.2 };
+const W = 1920, H = 1080, q = new URLSearchParams(location.search), K = +(q.get('scale') || 1), DIR = q.get('plates') || 'plates';
+const BLUE = '#0066cc', INK = '#1d1d1f', SLATE = '#707070', MIST = '#f5f5f7';
+const c = document.getElementById('c'); c.width = W * K; c.height = H * K; const x = c.getContext('2d');
+const cl = (v) => Math.max(0, Math.min(1, v)), mix = (a, b, k) => a + (b - a) * k, at = (t, a, d) => cl((t - a) / d);
+const out = (k, p = 4) => 1 - (1 - cl(k)) ** p, io = (k) => { k = cl(k); return k * k * k * (k * (6 * k - 15) + 10); };
+
+
+/* ---------- pictures ---------- */
+const cache = new Map();
+const load = (u) => { if (!cache.has(u)) { cache.set(u, fetch(u).then((r) => r.ok ? r.blob() : null).then((b) => b && createImageBitmap(b)).catch(() => null)); if (cache.size > 6) { const k = cache.keys().next().value; cache.get(k).then((i) => i?.close()); cache.delete(k); } } return cache.get(u); };
+async function plate(dir, f, hi, ext = 'jpg') { f = Math.max(0, Math.min(hi, Math.round(f))); const back = q.get('rough') ? 30 : 1; for (let k = 0; k < back && f - k >= 0; k++) { const i = await load(`${DIR}/${dir}/${String(f - k).padStart(4, '0')}.${ext}`); if (i) return i; } if (!q.get('rough') && ext === 'jpg') throw Error('missing picture ' + dir + ' ' + f); return null; }
+const DARK = (t) => plate('dark', t * 30, 134), ROOM = (t) => plate('room', (t - 3.2) * 30, 701), HALL = (t) => plate('hall', (t - 25.4) * 30, 257), STAGE = (t) => plate('stage', (t - 39.3) * 30, 305);
+let face;
+
+/* ---------- drawing ---------- */
+const cover = (im, s = 1, g = x) => im && g.drawImage(im, W / 2 - W * s / 2, H / 2 - H * s / 2, W * s, H * s);
+const paper = () => { x.fillStyle = MIST; x.fillRect(0, 0, W, H); const g = x.createRadialGradient(W / 2, H * .45, 100, W / 2, H * .45, 1150); g.addColorStop(0, '#fff'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); };
+const disc = (cx, cy, r, f) => { x.fillStyle = f; x.beginPath(); x.arc(cx, cy, Math.max(r, 0), 0, 7); x.fill(); };
+const rr = (a, b, w, h, r) => { x.beginPath(); x.roundRect(a, b, w, h, Math.min(r, w / 2, h / 2)); };
+const font = (s, w = 600) => { x.font = `${w} ${s}px Inter`; x.letterSpacing = `${-.03 * s * (s > 40 ? 1 : .35)}px`; x.textBaseline = 'alphabetic'; };
+const blur = (p) => { x.filter = p > .15 ? `blur(${p * K}px)` : 'none'; };
+/* words rise a little and go from soft to sharp, one after another */
+function words(s, cx, y, size, t, t0, t1 = 1e9, { color = INK, weight = 600, align = 'center', step = .07, hot = '' } = {}) {
+  if (t < t0 || t > t1 + .5) return;
+  font(size, weight); const list = s.split(' '), sp = x.measureText(' ').width, ws = list.map((w) => x.measureText(w).width), tot = ws.reduce((a, b) => a + b, 0) + sp * (list.length - 1);
+  let px = align === 'center' ? cx - tot / 2 : cx; x.textAlign = 'left'; const hs = hot.split(' '); let hi = hot ? s.slice(0, s.indexOf(hot)).split(' ').length - 1 : 1e9;
+  list.forEach((w, i) => { const a = out(at(t, t0 + i * step, .75), 3), z = io(at(t, t1, .42));
+    x.save(); x.globalAlpha *= a * (1 - z); blur((1 - a) * size * .16 + z * size * .14); x.fillStyle = i >= hi && i < hi + hs.length ? BLUE : color; x.fillText(w, px, y + (1 - a) * size * .3 - z * size * .18); x.restore(); px += ws[i] + sp; });
+}
+/* a line of speech: words come up out of the voice as they are said. Weak words lose their colour and sink, then the line falls back into the voice */
+const QY = [470, 612], QS = 124, WY = 836;
+function spoken(lines, t, t0, at0, { weak = [], hot = [], out: t1, fall = false }) {
+  if (t < t0 || t > t1 + .8) return; let i = 0;
+  lines.forEach((l, k) => { font(QS, 600); x.textAlign = 'left'; const ls = l.split(' '), sp = x.measureText(' ').width, ws = ls.map((q) => x.measureText(q).width); let px = W / 2 - (ws.reduce((a, b) => a + b, 0) + sp * (ls.length - 1)) / 2;
+    ls.forEach((q, j) => { const a = out(at(t, t0 + at0[i] - .08, .6), 3), d = weak.includes(q) ? io(at(t, B.doubt + (q === 'think' ? 0 : .12), .5)) : 0, z = fall ? at(t, t1 + (weak.includes(q) ? 0 : .07), .42) ** 2 : io(at(t, t1, .4)), y = QY[k] + (1 - a) * 60 + d * 14 + (fall ? z * 190 : -z * 24), mid = px + ws[j] / 2;
+      x.save(); x.globalAlpha *= a * (1 - z); blur((1 - a) * 18 + z * 16); x.translate(fall ? mix(mid, W / 2, z * .25) : mid, y); x.scale(1 - .35 * z * fall, 1 - .35 * z * fall); x.textAlign = 'center'; const v = (p, q2) => Math.round(mix(p, q2, d)); x.fillStyle = hot.includes(q) ? BLUE : `rgb(${v(29, 190)},${v(29, 194)},${v(31, 204)})`; x.fillText(q, 0, 0); x.restore(); px += ws[j] + sp; i++; }); });
+}
+/* her voice: the blue level breaks into bars. Small and uneven for the weak line, full and even for the strong one */
+let LINES2; const envAt = (n, t, t0) => { const e = LINES2[n].env, u = (t - t0) * 30, i = Math.floor(u); return u < 0 || i >= e.length - 1 ? 0 : mix(e[i], e[i + 1], u - i); };
+function voice(t) {
+  const N = 61, m = io(at(t, B.white + .04, .95)), end = io(at(t, B.betterOut - .05, .45)), st = io(at(t, B.swap + .1, .55)), a = io(at(t, B.white - .02, .12)) * (1 - end); if (a <= 0) return;
+  const surge = Math.exp(-(((t - B.swap - .38) / .2) ** 2)), cx = mix(barPos(3), W / 2, m), cy = mix(BAR.y, WY, m), gap = mix(3.4, 17, m) * (1 - .55 * end), bw = mix(5, 8, m);
+  const col = [mix(120, 0, st), mix(160, 102, st), mix(205, 204, st)], c0 = io(at(t, B.said - .3, .5)), rgb = [0, 102, 204].map((v, i) => Math.round(mix(v, col[i], c0)));
+  x.save(); x.globalAlpha *= a; x.fillStyle = `rgb(${rgb})`;
+  for (let i = 0; i < N; i++) { const d = Math.abs(i - 30), win = Math.cos((d / 31) * Math.PI / 2) ** 1.3, lag = t - d * .011, r = .5 + .5 * Math.sin(i * 12.9898 + Math.floor(i * 7.3)), wob = .5 + .5 * Math.sin(t * (7 + r * 6) + i * 1.7);
+    const e1 = envAt('w1', lag, B.said + .05) * 70 * win * (.25 + .75 * r * wob), e2 = envAt('s1', lag, B.better + .05) * 178 * win * (.62 + .38 * wob), h = mix(68 * Math.min(1, .55 + .45 * Math.sqrt(1 - (d / 31) ** 2)), 8 + 3 * wob * win + e1 + e2 + surge * 120 * win, m) * (1 - .9 * end);
+    rr(cx + (i - 30) * gap - bw / 2, cy - h / 2, bw, h, bw / 2); x.fill(); }
+  x.restore();
+}
+const wide = (s, size, w = 600) => { font(size, w); return x.measureText(s).width; };
+/* the site's glass: blurred room behind, white gradient, bright edge, soft shadow */
+const soft = document.createElement('canvas'); soft.width = 480; soft.height = 270; const sx = soft.getContext('2d');
+function frost() { sx.filter = 'blur(9px) saturate(1.5) brightness(1.08)'; sx.drawImage(c, 0, 0, 480, 270); }
+function glass(a, b, w, h, r, alpha = 1) {
+  x.save(); x.globalAlpha *= alpha;
+  x.save(); x.shadowColor = 'rgba(10,22,45,.34)'; x.shadowBlur = 70 * K; x.shadowOffsetY = 30 * K; x.fillStyle = '#fff'; x.globalAlpha *= .9; rr(a + 10, b + 8, w - 20, h - 16, r); x.fill(); x.restore();
+  x.save(); rr(a, b, w, h, r); x.clip(); x.drawImage(soft, 0, 0, W, H);
+  let g = x.createLinearGradient(a, b, a + w * .5, b + h); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(.45, 'rgba(250,251,254,.79)'); g.addColorStop(1, 'rgba(240,244,251,.86)'); x.fillStyle = g; x.fillRect(a, b, w, h); x.restore();
+  g = x.createLinearGradient(a, b, a + w, b + h); g.addColorStop(0, '#fff'); g.addColorStop(.28, 'rgba(255,255,255,.35)'); g.addColorStop(.55, 'rgba(255,255,255,.15)'); g.addColorStop(1, 'rgba(255,255,255,.95)'); x.strokeStyle = g; x.lineWidth = 2; rr(a + 1, b + 1, w - 2, h - 2, r - 1); x.stroke(); x.restore();
+}
+/* a floating piece of glass that rises in and lifts away */
+function floatCard(t, t0, t1, w, h, cy, r, draw) {
+  if (t < t0 || t > t1 + .45) return; const a = out(at(t, t0, .8), 4), z = io(at(t, t1, .42)), y = cy - h / 2 + (1 - a) * 70 - z * 46;
+  x.save(); x.globalAlpha = cl(a * 1.4) * (1 - z); glass(W / 2 - w / 2, y, w, h, r); draw(W / 2 - w / 2, y, t0 + .12); x.restore();
+}
+
+function avatar(cx, cy, r) { disc(cx, cy, r + 3, 'rgba(255,255,255,.95)'); x.save(); x.beginPath(); x.arc(cx, cy, r, 0, 7); x.clip(); x.fillStyle = '#e3eaf3'; x.fillRect(cx - r, cy - r, 2 * r, 2 * r); if (face) x.drawImage(face, cx - r, cy - r, 2 * r, 2 * r); x.restore(); }
+const small = (s, a, y, col = '#45464c', size = 25) => { x.save(); font(size, 600); x.fillStyle = col; x.textAlign = 'left'; x.fillText(s, a, y); x.restore(); };
+/* white words on film need a little shade behind them, never a box */
+const shade = (y0, y1, a) => { const g = x.createLinearGradient(0, y0, 0, y1); for (let i = 0; i <= 8; i++) g.addColorStop(i / 8, `rgba(8,13,26,${a * io(i / 8)})`); x.fillStyle = g; x.fillRect(0, Math.min(y0, y1), W, Math.abs(y1 - y0)); };
+const seen = (t, a, b) => io(at(t, a, .7)) * (1 - io(at(t, b, .6)));
+/* like the old floating card, at any place */
+function cardAt(t, t0, t1, cx, cy, w, h, draw) { if (t < t0 || t > t1 + .45) return; const a = out(at(t, t0, .8), 4), z = io(at(t, t1, .42)), y = cy - h / 2 + (1 - a) * 70 - z * 46; x.save(); x.globalAlpha = cl(a * 1.4) * (1 - z); glass(cx - w / 2, y, w, h, 46); draw(cx - w / 2, y, t0 + .12); x.restore(); }
+
+/* the logo: path and proportions straight from the site */
+function mark(cx, cy, s, draw, dotK = 1) { // cx,cy = the dot
+  x.save(); x.translate(cx, cy); x.scale(s, s); x.translate(-32, -25); x.strokeStyle = BLUE; x.lineWidth = 10; const L = 2 * 16 + Math.PI * 15.5;
+  if (draw > 0) for (const d of [1, -1]) { x.setLineDash([L / 2 * draw, L]); x.beginPath(); x.moveTo(32, 48.5); d > 0 ? x.arc(32, 33, 15.5, Math.PI / 2, 0, true) : x.arc(32, 33, 15.5, Math.PI / 2, Math.PI); x.lineTo(32 + d * 15.5, 17); x.stroke(); }
+  x.setLineDash([]); x.restore(); disc(cx, cy, 5.8 * s * dotK, BLUE);
+}
+
+
+/* ---------- the film ---------- */
+/* the demo's level bar; on = where the blue pill is, 0 to 3, sliding */
+const NAMES = ['Comfort', 'Normal', 'Pressure', 'Hot seat'], BAR = { y: 930, h: 92, cell: 226 };
+const barPos = (on) => W / 2 + (on - 1.5) * BAR.cell;
+const levelAt = (t) => B.levels.reduce((a, b) => a + io(at(t, b - .16, .42)), 0);
+function bar(t, a) {
+  const w = BAR.cell * 4 + 24, on = levelAt(t); x.save(); x.globalAlpha *= a; glass(W / 2 - w / 2, BAR.y - BAR.h / 2, w, BAR.h, 46); x.restore();
+  x.save(); x.fillStyle = BLUE; rr(barPos(on) - BAR.cell / 2, BAR.y - 34, BAR.cell, 68, 34); x.fill(); x.restore();
+  x.save(); x.globalAlpha *= a; font(34, 600); x.textAlign = 'center'; NAMES.forEach((n, i) => { const k = cl(1 - Math.abs(on - i) * 1.6); x.fillStyle = `rgb(${mix(29, 255, k)},${mix(29, 255, k)},${mix(31, 255, k)})`; x.fillText(n, barPos(i), BAR.y + 12); }); x.restore();
+}
+const INV = { cx: 1310, cy: 866, w: 1020, h: 196 }, YOU = { cx: 1350, cy: 622, w: 940, h: 196 };
+const says = (t, t0, t1, s, hot) => cardAt(t, t0, t1, INV.cx, INV.cy, INV.w, INV.h, (a, y, u) => { avatar(a + 98, y + INV.h / 2, 54); small('Investor, simulated session', a + 180, y + 76); words(s, a + 180, y + 134, 42, t, u, 1e9, { align: 'left', hot, step: .09 }); });
+
+/* a soft copy of the picture laid over itself as light: bright things glow */
+const lamp = document.createElement('canvas'); lamp.width = 480; lamp.height = 270; const lx = lamp.getContext('2d');
+function bloom(im, a) { if (a <= 0) return; lx.filter = 'blur(10px) contrast(1.5) brightness(.8)'; lx.drawImage(im, 0, 0, 480, 270); x.save(); x.globalCompositeOperation = 'screen'; x.globalAlpha = a; x.drawImage(lamp, 0, 0, W, H); x.restore(); }
+const blend = (stops, x0, y0, x1, y1) => { const g = x.createLinearGradient(x0, y0, x1, y1); stops.forEach(([p, col]) => g.addColorStop(cl(p), col)); return g; };
+const topShade = (a) => shade(360, 0, a);
+
+function speech(t) {
+    x.save(); const zz = 1 + .012 * (t - B.white) / 3; x.translate(W / 2, H / 2); x.scale(zz, zz); x.translate(-W / 2, -H / 2);
+    voice(t);
+    words('You said', W / 2, 232, 60, t, B.said - .25, B.swap - .1, { color: SLATE });
+    words('Next time, say', W / 2, 232, 60, t, B.better - .25, B.betterOut, { color: SLATE });
+    spoken(['“We think they’d', 'probably say yes faster.”'], t, B.said, [0.0, 0.14, 0.44, 0.82, 1.1, 1.44, 1.66], { weak: ['think', 'probably'], out: B.swap, fall: true });
+    spoken(['“Because two careers', 'teams already asked for it.”'], t, B.better, [0.0, 0.22, 0.46, 0.8, 1.2, 1.54, 1.86, 2.06], { hot: ['already', 'asked', 'for', 'it.”'], out: B.betterOut });
+    x.restore();
+}
+
+async function draw(t) {
+  x.setTransform(K, 0, 0, K, 0, 0); x.globalAlpha = 1; x.filter = 'none'; x.imageSmoothingQuality = 'high';
+  // 1 to 5: dark, then one single take from her face, round the growing room, into the headset
+  if (t < B.hall + .95) {
+    const k = io(at(t, B.wipe, 1.0)), px = mix(-420, W + 420, k);
+    if (k < 1) cover(await DARK(t));
+    if (k > 0) { x.save(); if (k < 1) { x.beginPath(); x.moveTo(-10, -10); x.lineTo(px + 130, -10); x.lineTo(px - 130, H + 10); x.lineTo(-10, H + 10); x.closePath(); x.clip(); } cover(await ROOM(t)); x.restore(); }
+    if (k > 0 && k < 1) { x.save(); x.translate(px, H / 2); x.rotate(.236); x.globalCompositeOperation = 'lighter'; x.fillStyle = blend([[0, 'rgba(90,160,255,0)'], [.35, 'rgba(110,175,255,.28)'], [.5, 'rgba(255,255,255,1)'], [.65, 'rgba(110,175,255,.28)'], [1, 'rgba(90,160,255,0)']], -380, 0, 380, 0); x.fillRect(-380, -H, 760, 2 * H); x.restore(); }
+    let v = 1 - at(t, 0, 1.2); if (v > 0) { x.fillStyle = `rgba(3,4,9,${v})`; x.fillRect(0, 0, W, H); }
+    v = seen(t, B.nerves - .4, B.nervesOut); if (v && k < .3) shade(600, H, .6 * v);
+    words('Big moments come with nerves.', W / 2, 962, 96, t, B.nerves, B.nervesOut, { color: '#fff' });
+    words('So practise first.', W / 2, 168, 100, t, B.first, B.firstOut);
+    // the light runs down to the floor and the room starts there
+const f = at(t, B.grow - .35, .75); if (f > 0 && f < 1) { const y = mix(-260, H + 260, io(f)); x.save(); x.fillStyle = blend([[0, 'rgba(70,150,255,0)'], [.42, 'rgba(70,150,255,.16)'], [.5, 'rgba(40,130,255,.62)'], [.53, 'rgba(255,255,255,.9)'], [.56, 'rgba(70,150,255,0)'], [1, 'rgba(70,150,255,0)']], 0, y - 240, 0, y + 240); x.fillRect(0, y - 240, W, 480); x.restore(); }
+    v = seen(t, B.step - .3, B.stepOut); if (v) { x.fillStyle = blend([[0, `rgba(248,250,253,${.9 * v})`], [.55, `rgba(248,250,253,${.6 * v})`], [1, 'rgba(248,250,253,0)']], 0, 0, 0, 400); x.fillRect(0, 0, W, 400); }
+    words('Step into the room.', W / 2, 168, 100, t, B.step, B.stepOut);
+    v = seen(t, B.watch - .3, B.watchOut); if (v) shade(560, H, .76 * v);
+    words('They’re all watching.', W / 2, 962, 96, t, B.watch, B.watchOut, { color: '#fff' });
+    // through the headset: the view closes to black round the lens and opens again on her side of it
+    const c1 = out(at(t, B.inside - .95, .93), 2), c2 = io(at(t, B.inside + .02, .9));
+    if (c1 > 0 && c2 < 1) { const r = t < B.inside ? mix(1520, 0, c1) : mix(0, 1520, c2), g = x.createRadialGradient(W / 2, H / 2, Math.max(0, r * .86), W / 2, H / 2, r + 1); g.addColorStop(0, 'rgba(5,7,13,0)'); g.addColorStop(.72, 'rgba(5,7,13,.72)'); g.addColorStop(.9, 'rgba(20,34,62,.97)'); g.addColorStop(1, 'rgba(5,7,13,1)'); x.fillStyle = r < 2 ? '#05070d' : g; x.fillRect(0, 0, W, H); }
+    if (t > B.ask - .1) frost();
+    says(t, B.ask, B.askOut, 'Who exactly is this for?');
+    cardAt(t, B.answer, B.answerOut, YOU.cx, YOU.cy, YOU.w, YOU.h, (a, y, u) => { small('You', a + 54, y + 52, BLUE); words('University careers teams. We start', a + 54, y + 104, 40, t, u, 1e9, { align: 'left', step: .2 }); words('with forty universities in Canada.', a + 54, y + 156, 40, t, u + 2.0, 1e9, { align: 'left', step: .24, hot: 'forty universities in Canada.' }); });
+    says(t, B.follow, B.followOut, 'Why forty universities in Canada first?', 'forty universities in Canada');
+    if (t < B.hall - .55) return;
+  }
+  // 6 and 7: the blue words gather into the level bar, the hall opens out of it, she grows with the crowd
+  if (t < B.dim - .3) {
+    const k = io(at(t, B.hall - .5, .62)), o = io(at(t, B.hall - .02, .85)), w = io(at(t, B.white, .85));
+    if (o > 0 && w < 1) { x.save(); if (o < 1) { x.beginPath(); x.arc(barPos(0), BAR.y, 2025 * o ** 1.25, 0, 7); x.clip(); } const im = await HALL(t); cover(im); topShade(.62 * Math.max(seen(t, B.small - .4, B.buildOut), 0)); x.restore(); }
+    const a = io(at(t, B.hall + .25, .6)), gone = io(at(t, B.white - .05, .3));
+    if (a > 0 && gone < 1) frost(); if (k >= 1 && gone < 1) { x.save(); x.globalAlpha = 1 - gone; bar(t, a); x.restore(); }
+    if (k < 1 || t <= B.hall + .12) { const a0 = INV.cx - INV.w / 2 + 180 + 92, bw = mix(590, BAR.cell, k), h = mix(62, 68, k), cx = mix(a0 + 295, barPos(0), k), cy = mix(INV.cy + 6, BAR.y, k); x.save(); x.globalAlpha = io(at(t, B.hall - .55, .22)); x.fillStyle = BLUE; rr(cx - bw / 2, cy - h / 2, bw, h, mix(16, 34, k)); x.fill(); x.restore(); }
+    words('Start small.', W / 2, 168, 100, t, B.small, B.smallOut, { color: '#fff' });
+    words('Build up.', W / 2, 168, 100, t, B.build, B.buildOut, { color: '#fff' });
+    if (t < B.white) return;
+    // 8: the level bar opens to white, its blue level breaks into her voice, and one weak line becomes a strong one
+    x.save(); if (w < 1) { x.beginPath(); const e = w ** 1.2, a = BAR.cell * 4 + 24; rr(W / 2 - mix(a, W + 160, e) / 2, mix(BAR.y - BAR.h / 2, -80, e), mix(a, W + 160, e), mix(BAR.h, H + 160, e), mix(46, 90, e)); x.clip(); } x.globalAlpha = io(at(t, B.white, .15)); paper(); x.restore();
+    speech(t);
+    return;
+  }
+  // 9 to 11: the white closes to a light on her face. Headset off. Then the stage
+  if (t < B.dot) {
+    const im = await STAGE(Math.max(t, 39.3)); cover(im); const h = t - B.stage;
+    if (h > 0) { bloom(im, .34 + .5 * Math.exp(-h * 4)); const fl = Math.exp(-h * 9) * .85; if (fl > .01) { x.fillStyle = `rgba(214,232,255,${fl})`; x.fillRect(0, 0, W, H); } }
+    const d = io(at(t, B.dim - .3, 1.35)); if (d < 1) { const r = 2300 * (1 - d) ** 1.9 + 1, cx = W / 2, cy = mix(H / 2, 330, d), g = x.createRadialGradient(cx, cy, 0, cx, cy, r), a = cl(r / 800) ** 1.5; g.addColorStop(0, `rgba(250,251,254,${a})`); g.addColorStop(.6, `rgba(248,250,254,${a})`); g.addColorStop(1, 'rgba(120,165,230,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H); const pp = 1 - io(at(t, B.dim - .3, .42)); if (pp > 0) { x.save(); x.globalAlpha = pp; paper(); x.restore(); } if (t < B.dim + .25) speech(t); }
+    words('Then take it off.', W / 2, 168, 100, t, B.off, B.offOut, { color: '#fff' });
+    let v = seen(t, B.real - .3, B.realOut); if (v) shade(560, H, .7 * v);
+    words('And do it for real.', W / 2, 962, 100, t, B.real, B.realOut, { color: '#fff' });
+    const k = at(t, B.page, .75); if (k > 0) { const u = io(k) ** 1.6, r = 380 + 3400 * u, a = io(at(k, 0, .3)); x.save(); x.translate(W / 2, 1030); x.scale(1, mix(.2, 1, io(k))); const g = x.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, `rgba(252,253,255,${a})`); g.addColorStop(.68, `rgba(250,251,254,${a})`); g.addColorStop(1, 'rgba(190,215,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(0, 0, r, 0, 7); x.fill(); x.restore(); }
+    if (t > B.dot - .1) { x.save(); x.globalAlpha = io(at(t, B.dot - .1, .1)); paper(); x.restore(); }
+    return;
+  }
+  // 12: the light leaves one blue dot, and the dot is the logo
+  paper();
+  const e = out(at(t, B.dot - .02, .6), 4), L = io(at(t, B.lock, .95)), ww = wide('unshell', 150, 700), s0 = 7.2, s1 = 3.55, mw = 41 * s1, gap = 40, left = (W - mw - gap - ww) / 2, s = mix(s0, s1, L), z = 1 + .018 * at(t, B.lock, 3.6);
+  const dx = mix(W / 2, left + (32 - 11.5) * s1, L), dy = mix(mix(900, H / 2 - 40, e), 366, L);
+  x.translate(W / 2, H / 2); x.scale(z, z); x.translate(-W / 2, -H / 2);
+  x.save(); x.globalAlpha = cl(e * 2); if (e < 1) { x.shadowColor = `rgba(0,102,204,${.5 * (1 - e)})`; x.shadowBlur = 60 * K; } mark(dx, dy, s, io(at(t, B.logo, .95))); x.restore();
+  if (L > 0) { const a = out(at(t, B.lock + .5, .9), 3); x.save(); x.globalAlpha = a; blur((1 - a) * 22); font(150, 700); x.letterSpacing = '-6px'; x.fillStyle = INK; x.textAlign = 'left'; x.fillText('unshell', left + mw + gap + (1 - L) * 60, 366 + (53.5 - 25) * s1 - 18); x.restore(); }
+  words('Your next big room, practised first.', W / 2, 630, 62, t, B.line);
+  const b = out(at(t, B.button, .8), 4); if (b > 0) { x.save(); x.globalAlpha = b; font(34, 600); const w = x.measureText('Try it in your browser').width + 108, h = 94, y = 716 + (1 - b) * 40, g = x.createLinearGradient(0, y, 0, y + h); g.addColorStop(0, '#1177dc'); g.addColorStop(.6, BLUE); x.shadowColor = 'rgba(0,80,170,.4)'; x.shadowBlur = 34 * K; x.shadowOffsetY = 14 * K; x.fillStyle = g; rr(W / 2 - w / 2, y, w, h, 47); x.fill(); x.shadowColor = 'transparent'; x.fillStyle = '#fff'; x.textAlign = 'center'; x.fillText('Try it in your browser', W / 2, y + 58); x.restore(); }
+  words('unshell-vr.vercel.app', W / 2, 886, 42, t, B.url, 1e9, { color: '#55565c', weight: 500 });
+}
+
+window.TOTAL = B.end;
+window.EVENTS = Object.entries(B).flatMap(([name, v]) => [].concat(v).map((t) => ({ name, t })));
+window.renderAt = draw;
+window.ready = (async () => {
+  await Promise.all([400, 500, 600, 700].map((w) => document.fonts.load(`${w} 40px Inter`, 'Aa“”’…')));
+  face = await load('face.webp'); LINES2 = await (await fetch('voice/lines2.json')).json(); cache.clear();
+  await draw(+(q.get('t') || 0));
+})();
+</script></html>

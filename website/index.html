@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unshell</title>
+<meta name="claude:search" content="Landing page for Unshell, a virtual reality app for building confidence by practising talks, interviews and stage performances in realistic VR boardrooms, classrooms, meeting rooms and stages with an audience that reacts and asks questions. Visitors read how it works, see the rooms and difficulty levels, pick a headset to get notified for, and request a demo for an institution. Bright white and mist gallery-style product site with large type, rounded cards and photos of the VR rooms and of supported headsets.">
+<meta name="description" content="Unshell is a VR confidence trainer. Practise talks, interviews and performances in realistic rooms with an audience that reacts and asks questions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%230066cc'/%3E%3Cpath d='M16.5 17v16a15.5 15.5 0 0 0 31 0V17' fill='none' stroke='%23fff' stroke-width='10'/%3E%3Ccircle cx='32' cy='25' r='5.8' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Unshell, back to top">
+      <span class="mark"><svg viewBox="11.5 17 41 36.5" aria-hidden="true"><path d="M16.5 17v16a15.5 15.5 0 0 0 31 0V17" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="32" cy="25" r="5.8" fill="currentColor"/></svg></span>unshell
+    </a>
+    <nav aria-label="Main">
+      <ul class="links">
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#paths">Who it's for</a></li>
+        <li><a href="#rooms">Rooms</a></li>
+        <li><a href="#download">Devices</a></li>
+        <li><a href="#institutions">For institutions</a></li>
+      </ul>
+    </nav>
+    <a class="btn primary" href="prototype/index.html">Try the demo</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Brief -->
+<section class="band hero" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="copy">
+      <h1 id="hero-title">Practise in the room before you walk into it.</h1>
+      <p class="lead">Unshell puts you in a VR boardroom, classroom or stage, with an audience that reacts and asks questions. When the real moment comes, it feels familiar.</p>
+      <div class="row">
+        <a class="btn primary lg" href="prototype/index.html">Try the demo</a>
+        <a class="btn secondary lg" href="#download">
+          Use it on your device
+        </a>
+      </div>
+    </div>
+
+    <figure class="scene">
+      <img src="assets/hero.jpg" width="1280" height="960" alt="A young woman in a white VR headset reaches out with both hands, as if presenting." fetchpriority="high">
+      <div class="ask">
+        <div>
+          <p class="who">Investor, seat 2</p>
+          <p class="q">What would you cut if the budget halved?</p>
+        </div>
+      </div>
+      <figcaption>Unshell in use: the speaker practises while a virtual investor asks a question.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- Watch a session -->
+<section class="band mist" id="video" aria-labelledby="video-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="video-title">See the film</h2>
+      <p class="lead">Fifty-four seconds, from the first nerves to a full stage.</p>
+    </div>
+    <video class="film" controls playsinline preload="none" width="1920" height="1080" poster="assets/film-poster.jpg" aria-label="Unshell film, 54 seconds, with music and a few spoken lines that also appear on screen">
+      <source src="assets/unshell-film.mp4" type="video/mp4">
+      <a href="assets/unshell-film.mp4">Download the film</a>
+    </video>
+    <p class="after"><a class="btn secondary" href="prototype/index.html?watch=pitch">Watch a simulated session</a></p>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="band" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="how-title">How it works</h2>
+      <p class="lead">A session takes 5 to 15 minutes. You can do one before every big day.</p>
+    </div>
+    <ol class="steps">
+      <li><div class="pic"><img src="assets/step-1.jpg" width="800" height="600" loading="lazy" alt="A man wearing a white VR headset at his desk."></div><h3>1. Put on a headset</h3><p>Or stay on your laptop or phone. Open the demo in the browser and allow the microphone.</p></li>
+      <li><div class="pic"><img src="assets/step-2.jpg" width="800" height="600" loading="lazy" alt="A man in a VR headset holding both controllers, choosing what to do next."></div><h3>2. Choose what's coming up</h3><p>A pitch, a thesis defence, a first class, a live set. You get a room, an audience and a script to start from.</p></li>
+      <li><div class="pic"><img src="assets/step-3.jpg" width="800" height="600" loading="lazy" alt="A man in a VR headset speaking with open-hand gestures."></div><h3>3. Speak or perform</h3><p>Your notes sit in front of you. People react, raise a hand and follow up on your answer.</p></li>
+      <li><div class="pic"><img src="assets/step-4.jpg" width="800" height="600" loading="lazy" alt="A woman smiling as she reads results on her laptop."></div><h3>4. Read your feedback</h3><p>See your pace, pauses, eye contact and how to answer each question better next time.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Who it's for -->
+<section class="band mist" id="paths" aria-labelledby="paths-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="paths-title">Built around your big day</h2>
+      <p class="lead">Sixteen situations, each with its own script, audience and questions.</p>
+    </div>
+    <div class="paths">
+      <a class="path-card" href="prototype/index.html?for=work">
+        <img src="assets/path-work.jpg" width="720" height="864" loading="lazy" alt="A man smiling as he presents to colleagues beside a large screen.">
+        <span><b>Professionals</b><small>Boardroom pitch, team meeting, conference talk, job interview</small></span>
+      </a>
+      <a class="path-card" href="prototype/index.html?for=student">
+        <img src="assets/path-student.jpg" width="720" height="864" loading="lazy" alt="A student raising a hand to speak in class.">
+        <span><b>Students</b><small>Class presentation, thesis defence, graduate interview, group discussion</small></span>
+      </a>
+      <a class="path-card" href="prototype/index.html?for=teacher">
+        <img src="assets/path-teacher.jpg" width="720" height="864" loading="lazy" alt="A teacher standing at a desk, talking with his class.">
+        <span><b>Teachers</b><small>First day, teaching a lesson, parents’ meeting, trial lesson</small></span>
+      </a>
+      <a class="path-card" href="prototype/index.html?for=artist">
+        <img src="assets/path-artist.jpg" width="720" height="864" loading="lazy" alt="A singer on stage with one arm raised under blue lights.">
+        <span><b>Artists</b><small>Live set, stand-up or poetry, audition, press interview</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Simulated AI conversation -->
+<section class="band" id="questions-back" aria-labelledby="cross-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="cross-title">Answer, and they ask about your answer</h2>
+      <p class="lead">Pick a room and choose what you'd say. The next question depends on it.</p>
+    </div>
+    <div class="sim" id="sim">
+      <div class="mini">
+        <img class="still" src="assets/3d/boardroom.webp" width="1600" height="1100" loading="lazy" alt="A small 3D model of the room, with the speaker in blue and the audience in white.">
+        <span class="tag" aria-hidden="true"></span>
+      </div>
+      <div class="talkside">
+        <fieldset class="tabs"><legend class="sr">Room</legend><label class="tab"><input type="radio" name="sim-room" value="boardroom" checked><span>Pitch</span></label><label class="tab"><input type="radio" name="sim-room" value="classroom"><span>Presentation</span></label><label class="tab"><input type="radio" name="sim-room" value="meeting"><span>Interview</span></label><label class="tab"><input type="radio" name="sim-room" value="stage"><span>Live set</span></label></fieldset>
+        <div class="chat" aria-live="polite"></div>
+      </div>
+    </div>
+    <div class="simfoot">
+      <p class="muted small">This is a simulation with written answers. In the full version, AI will listen to what you say and answer live.</p>
+      <a class="btn secondary go" href="prototype/index.html?scene=pitch">Practise this in the room</a>
+    </div>
+  </div>
+</section>
+
+<!-- Rooms -->
+<section class="band mist" id="rooms" aria-labelledby="rooms-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="rooms-title">Rooms that feel like the real one</h2>
+      <p class="lead">Each room has its own look, people and sound, from a quiet boardroom hum to a crowd before a song.</p>
+    </div>
+    <div class="rooms">
+      <article class="room">
+        <img src="assets/room-boardroom.jpg" width="900" height="675" loading="lazy" alt="A long boardroom table with people seated on both sides, turned towards the head of the table.">
+        <div><h3>Boardroom</h3><p>Pitch to a panel of four to eight, from a startup room to an investor table.</p></div>
+      </article>
+      <article class="room">
+        <img src="assets/room-classroom.jpg" width="900" height="675" loading="lazy" alt="A lecture hall seen from the front, students at tiered desks, one raising a hand.">
+        <div><h3>Classroom</h3><p>Present to a class, a lecture hall of sixty, or a two-person thesis panel.</p></div>
+      </article>
+      <article class="room">
+        <img src="assets/room-meeting.jpg" width="900" height="675" loading="lazy" alt="Colleagues around a white meeting table in a bright office.">
+        <div><h3>Meeting room</h3><p>Lead a standup, a client review or a town hall where people talk back.</p></div>
+      </article>
+      <article class="room">
+        <img src="assets/room-stage.jpg" width="900" height="675" loading="lazy" alt="A packed concert crowd under blue stage lights.">
+        <div><h3>Stage</h3><p>Sing or rap for an open mic of twenty or a festival crowd, lights and all.</p></div>
+      </article>
+    </div>
+
+    <div class="ladder" aria-labelledby="ladder-title">
+      <div class="top">
+        <h3 id="ladder-title">The confidence ladder</h3>
+        <p class="muted small">Each level takes away some help and adds some pressure.</p>
+      </div>
+      <img class="stairs" src="assets/3d/stairs.webp" width="2200" height="820" loading="lazy" alt="Four steps, each taller and with a bigger audience facing the speaker.">
+      <ol class="rungs">
+        <li>
+          <span class="meter" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></span>
+          <div><b>Comfort</b><span>A small, friendly audience. Your full script in view.</span></div>
+        </li>
+        <li>
+          <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i><i></i></span>
+          <div><b>Normal</b><span>A mixed room. Key points only, one follow-up.</span></div>
+        </li>
+        <li>
+          <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+          <div><b>Pressure</b><span>A bigger crowd, phones out, two follow-ups.</span></div>
+        </li>
+        <li>
+          <span class="meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <div><b>Hot seat</b><span>No notes. Interruptions, three follow-ups and a timer.</span></div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- Download -->
+<section class="band" id="download" aria-labelledby="dl-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="dl-title">Use Unshell on your device</h2>
+      <p class="lead">The demo opens in your browser, so there's nothing to install. Find your device and follow three steps. VR is an early demo.</p>
+      <p class="address" id="address" hidden><span>On a headset, go to</span><code></code><button class="textbtn" type="button">Copy link</button></p>
+    </div>
+    <div class="platforms" id="platforms"></div>
+  </div>
+</section>
+
+<!-- Institutions -->
+<section class="band mist inst" id="institutions" aria-labelledby="inst-title">
+  <div class="wrap">
+    <div class="side">
+      <h2 id="inst-title">For universities, schools and teams</h2>
+      <p class="lead">Set up a confidence lab, track how your students or staff improve, and coach them inside the room.</p>
+      <div>
+        <button class="btn primary lg" type="button" data-open="demo" aria-expanded="false" aria-controls="demo-form">Request a demo</button>
+      </div>
+      <form class="form" id="demo-form" data-form="demo" hidden novalidate>
+        <label for="demo-org">Organisation</label>
+        <input id="demo-org" name="org" autocomplete="organization" required>
+        <label for="demo-email">Work email</label>
+        <input id="demo-email" name="email" type="email" autocomplete="email" required aria-describedby="demo-err">
+        <p class="err" id="demo-err" role="alert"></p>
+        <div class="row">
+          <button class="btn primary" type="submit">Send request</button>
+          <button class="btn secondary" type="button" data-cancel>Cancel</button>
+        </div>
+        <p class="fine">This preview doesn't send or store anything yet.</p>
+      </form>
+      <p class="done" id="demo-done" hidden role="status"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span></p>
+    </div>
+    <ul>
+      <li>
+        <img class="thumb" src="assets/inst-lab.jpg" width="640" height="480" loading="lazy" alt="Four people seated in a room, each wearing a VR headset.">
+        <div><h3>Confidence labs</h3><p>A set of headsets for careers services, schools and training teams, with batch reports.</p></div>
+      </li>
+      <li>
+        <img class="thumb" src="assets/inst-coach.jpg" width="640" height="480" loading="lazy" alt="A teacher with a tablet takes notes while a student uses a VR headset.">
+        <div><h3>Coach dashboard and Director mode</h3><p>Assign sessions, see progress, and trigger a tough question or an interruption live.</p></div>
+      </li>
+      <li>
+        <img class="thumb" src="assets/inst-venue.jpg" width="640" height="480" loading="lazy" alt="An empty auditorium with rows of red seats, seen from the stage.">
+        <div><h3>Your own venue, rebuilt</h3><p>Practise in a replica of your real auditorium, boardroom or exam hall.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="band faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="head" style="margin:0">
+      <h2 id="faq-title">Questions</h2>
+      <p class="lead">Can't find yours? Ask when you request a demo.</p>
+    </div>
+    <div id="faq-list"></div>
+  </div>
+</section>
+
+<!-- Closing call to action -->
+<section class="band mist cta" aria-labelledby="cta-title">
+  <div class="wrap">
+    <span class="mark"><svg viewBox="11.5 17 41 36.5" aria-hidden="true"><path d="M16.5 17v16a15.5 15.5 0 0 0 31 0V17" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="32" cy="25" r="5.8" fill="currentColor"/></svg></span>
+    <h2 id="cta-title">Your next big room, practised first.</h2>
+    <p class="lead">Try the demo now on your laptop, phone or headset.</p>
+    <a class="btn primary lg" href="prototype/index.html">Try the demo</a>
+  </div>
+</section>
+</main>
+
+<!-- Photos: hero and room cards from Unsplash (Unsplash License): f0BJ6TXXtuM, eS72kLFS6s0, GMD9E, AekHsx1SxXQ, 9lUGIJsf9iw; steps, institutions and video poster: ND5uJ4S4, jDu2_EDwZWQ, 3kB63Vz7xVg, 8HPLpr3hebU, p1yqs, 59CrF5ZM7dA, tAFPfaSVjNQ, QrqeusbpFMM; devices: Z6UFA9MxTl0, vpAeVQAnJcU, aatkJy7QM4w, gOcMFeNkBGA, _SzvRwdFo6o, cr-Gh5A_9Nc -->
+<footer>
+  <div class="wrap">
+    <div style="display:grid;gap:12px">
+      <a class="logo" href="#top" aria-label="Unshell, back to top">
+        <span class="mark"><svg viewBox="11.5 17 41 36.5" aria-hidden="true"><path d="M16.5 17v16a15.5 15.5 0 0 0 31 0V17" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="32" cy="25" r="5.8" fill="currentColor"/></svg></span>unshell
+      </a>
+      <p class="fine">Privacy: the demo doesn't record your voice. It listens while you practise to give you feedback. In Chrome, speech may go through the browser's own recognition service. Users under 18 need a parent's consent.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="#how">How it works</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#download">Devices</a>
+      <a href="#institutions">For institutions</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <p class="fine" style="width:100%">© 2026 Unshell. Meta Quest, Apple Vision Pro, Pico and SteamVR are trademarks of their owners, named only to say where Unshell is meant to run. Unshell is not affiliated with them.</p>
+  </div>
+</footer>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script src="main.js"></script>
+<script type="module" src="sim.js"></script>
+</body>
+</html>

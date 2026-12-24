@@ -1,0 +1,1711 @@
+{
+ "common": {
+  "ask": [
+   [
+    "Let me jump in here.",
+    "Let me jump in here."
+   ],
+   [
+    "Can I add to that?",
+    "Can I add to that?"
+   ],
+   [
+    "Sorry, I want to push on that.",
+    "Sorry, I want to push on that."
+   ],
+   [
+    "Sorry, can I stop you there?",
+    "Sorry, can I stop you there?"
+   ],
+   [
+    "That was quick. Can you give us a little more?",
+    "That was quick. Can you give us a little more?"
+   ],
+   [
+    "I'm not sure that answers it. Go on.",
+    "I'm not sure that answers it. Go on."
+   ],
+   [
+    "Can you give me the short version?",
+    "Can you give me the short version?"
+   ],
+   [
+    "So is that a yes or a no?",
+    "So is that a yes or a no?"
+   ],
+   [
+    "You sound unsure. How certain are you?",
+    "You sound unsure. How certain are you?"
+   ],
+   [
+    "You paused there. How certain are you?",
+    "You paused there. How certain are you?"
+   ],
+   [
+    "Take your time. What is the short answer?",
+    "Take your time. What is the short answer?"
+   ],
+   [
+    "Slow down a little for me. What was the main point?",
+    "Slow down a little for me. What was the main point?"
+   ],
+   [
+    "Sorry, I didn't catch that. Could you say it a little louder?",
+    "Sorry, I didn't catch that. Could you say it a little louder?"
+   ],
+   [
+    "What do you mean by that?",
+    "What do you mean by that?"
+   ],
+   [
+    "Go back a step. Why does that matter?",
+    "Go back a step. Why does that matter?"
+   ]
+  ],
+  "me": []
+ },
+ "pitch": {
+  "ask": [
+   [
+    "Who exactly is this for?",
+    "Who exactly is this for?"
+   ],
+   [
+    "How many of those people are there?",
+    "How many of those people are there?"
+   ],
+   [
+    "How do you know they want it?",
+    "How do you know they want it?"
+   ],
+   [
+    "Name one who would pay for it tomorrow.",
+    "Name one who would pay for it tomorrow."
+   ],
+   [
+    "What do you need from us today?",
+    "What do you need from us today?"
+   ],
+   [
+    "Why that amount?",
+    "Why that amount?"
+   ],
+   [
+    "What happens if you get half?",
+    "What happens if you get half?"
+   ],
+   [
+    "What will we see after ninety days?",
+    "What will we see after ninety days?"
+   ],
+   [
+    "What's the biggest risk in {topic}?",
+    "What's the biggest risk in this idea?"
+   ],
+   [
+    "What are you doing about it?",
+    "What are you doing about it?"
+   ],
+   [
+    "And if that fails?",
+    "And if that fails?"
+   ],
+   [
+    "At what point would you stop?",
+    "At what point would you stop?"
+   ],
+   [
+    "Why hasn't someone done this already?",
+    "Why hasn't someone done this already?"
+   ],
+   [
+    "What do you know that they missed?",
+    "What do you know that they missed?"
+   ],
+   [
+    "What stops them copying you next month?",
+    "What stops them copying you next month?"
+   ],
+   [
+    "So why would you win?",
+    "So why would you win?"
+   ],
+   [
+    "Your numbers look optimistic. Why should we trust them?",
+    "Your numbers look optimistic. Why should we trust them?"
+   ],
+   [
+    "Which number are you least sure about?",
+    "Which number are you least sure about?"
+   ],
+   [
+    "What is the worst case?",
+    "What is the worst case?"
+   ],
+   [
+    "Would you put your own money on it?",
+    "Would you put your own money on it?"
+   ],
+   [
+    "Why forty universities in Canada first?",
+    "Why forty universities in Canada first?"
+   ],
+   [
+    "You said “probably”. What would make you certain?",
+    "You said \"probably\". What would make you certain?"
+   ]
+  ],
+  "me": [
+   [
+    "Thank you for your time. Four in ten of our students freeze in interviews. I want to show you how we fix that.",
+    "Thank you for your time. Four in ten of our students freeze in interviews. I want to show you how we fix that."
+   ],
+   [
+    "University careers teams. We start with forty universities in Canada.",
+    "University careers teams. We start with forty universities in Canada."
+   ],
+   [
+    "We think they’d probably say yes faster.",
+    "We think they'd probably say yes faster."
+   ],
+   [
+    "Two universities test it this month. If eight in ten students come back, we go ahead.",
+    "Two universities test it this month. If eight in ten students come back, we go ahead."
+   ]
+  ]
+ },
+ "standup": {
+  "ask": [
+   [
+    "When will {topic} be ready?",
+    "When will this project be ready?"
+   ],
+   [
+    "Is that a promise or a guess?",
+    "Is that a promise or a guess?"
+   ],
+   [
+    "What could push that date?",
+    "What could push that date?"
+   ],
+   [
+    "Who tells the client if it slips?",
+    "Who tells the client if it slips?"
+   ],
+   [
+    "What do you need from us this week?",
+    "What do you need from us this week?"
+   ],
+   [
+    "Who exactly should do that?",
+    "Who exactly should do that?"
+   ],
+   [
+    "What if they are busy?",
+    "What if they are busy?"
+   ],
+   [
+    "Can you manage without it?",
+    "Can you manage without it?"
+   ],
+   [
+    "We tried this last year and it failed. What's different?",
+    "We tried this last year and it failed. What's different?"
+   ],
+   [
+    "Who was involved last time?",
+    "Who was involved last time?"
+   ],
+   [
+    "What did you learn from it?",
+    "What did you learn from it?"
+   ],
+   [
+    "How will we know early if it is failing again?",
+    "How will we know early if it is failing again?"
+   ],
+   [
+    "This wasn't in the plan. Why now?",
+    "This wasn't in the plan. Why now?"
+   ],
+   [
+    "What are we dropping to make room?",
+    "What are we dropping to make room?"
+   ],
+   [
+    "Who agreed to that?",
+    "Who agreed to that?"
+   ],
+   [
+    "What if we wait a month?",
+    "What if we wait a month?"
+   ],
+   [
+    "The client is unhappy. What do we tell them today?",
+    "The client is unhappy. What do we tell them today?"
+   ],
+   [
+    "Is this our fault?",
+    "Is this our fault?"
+   ],
+   [
+    "What do we offer them?",
+    "What do we offer them?"
+   ],
+   [
+    "How do we stop it happening again?",
+    "How do we stop it happening again?"
+   ],
+   [
+    "When will it be ready?",
+    "When will it be ready?"
+   ],
+   [
+    "And if the photos don’t arrive by Friday?",
+    "And if the photos don't arrive by Friday?"
+   ],
+   [
+    "“Something else” like what?",
+    "\"Something else\" like what?"
+   ]
+  ],
+  "me": [
+   [
+    "Morning everyone. The new website is nearly ready. One thing is stuck, and I need your help with it.",
+    "Morning everyone. The new website is nearly ready. One thing is stuck, and I need your help with it."
+   ],
+   [
+    "On the twelfth, if the photos arrive by Friday.",
+    "On the twelfth, if the photos arrive by Friday."
+   ],
+   [
+    "Then maybe we wait, or we use something else.",
+    "Then maybe we wait, or we use something else."
+   ],
+   [
+    "Last year’s photos. They’re good enough to launch, and we swap them later.",
+    "Last year's photos. They're good enough to launch, and we swap them later."
+   ]
+  ]
+ },
+ "talk": {
+  "ask": [
+   [
+    "What is the one thing we should do first?",
+    "What is the one thing we should do first?"
+   ],
+   [
+    "How long does that take?",
+    "How long does that take?"
+   ],
+   [
+    "What if my boss says no?",
+    "What if my boss says no?"
+   ],
+   [
+    "What did it cost you?",
+    "What did it cost you?"
+   ],
+   [
+    "Does this work for a small team?",
+    "Does this work for a small team?"
+   ],
+   [
+    "What is the smallest team you have seen do it?",
+    "What is the smallest team you have seen do it?"
+   ],
+   [
+    "What would they skip?",
+    "What would they skip?"
+   ],
+   [
+    "So is it worth it for them?",
+    "So is it worth it for them?"
+   ],
+   [
+    "Where is the evidence for that?",
+    "Where is the evidence for that?"
+   ],
+   [
+    "How big was the sample?",
+    "How big was the sample?"
+   ],
+   [
+    "Who disagrees with you?",
+    "Who disagrees with you?"
+   ],
+   [
+    "What would change your mind?",
+    "What would change your mind?"
+   ],
+   [
+    "Isn't this just common sense with a new name?",
+    "Isn't this just common sense with a new name?"
+   ],
+   [
+    "So what is actually new?",
+    "So what is actually new?"
+   ],
+   [
+    "Why is nobody doing it, then?",
+    "Why is nobody doing it, then?"
+   ],
+   [
+    "Give me one surprising result.",
+    "Give me one surprising result."
+   ],
+   [
+    "How did you cut the wait in half?",
+    "How did you cut the wait in half?"
+   ],
+   [
+    "Groups of five. Does that work in a small clinic?",
+    "Groups of five. Does that work in a small clinic?"
+   ],
+   [
+    "What does it depend on most?",
+    "What does it depend on most?"
+   ]
+  ],
+  "me": [
+   [
+    "Raise your hand if you’ve waited an hour for a ten-minute appointment. We cut that wait in half.",
+    "Raise your hand if you've waited an hour for a ten-minute appointment. We cut that wait in half."
+   ],
+   [
+    "We stopped booking everyone at nine. Patients now arrive in groups of five.",
+    "We stopped booking everyone at nine. Patients now arrive in groups of five."
+   ],
+   [
+    "It depends on a lot of things.",
+    "It depends on a lot of things."
+   ],
+   [
+    "How many rooms you have. With two rooms, start with groups of three.",
+    "How many rooms you have. With two rooms, start with groups of three."
+   ]
+  ]
+ },
+ "interview": {
+  "ask": [
+   [
+    "Tell us about yourself.",
+    "Tell us about yourself."
+   ],
+   [
+    "What part of that matters most for {topic}?",
+    "What part of that matters most for this role?"
+   ],
+   [
+    "Why did you leave your last place?",
+    "Why did you leave your last place?"
+   ],
+   [
+    "How would your last manager describe you?",
+    "How would your last manager describe you?"
+   ],
+   [
+    "Why do you want {topic}?",
+    "Why do you want this role?"
+   ],
+   [
+    "What do you know about us?",
+    "What do you know about us?"
+   ],
+   [
+    "Where else are you applying?",
+    "Where else are you applying?"
+   ],
+   [
+    "What would make you leave in a year?",
+    "What would make you leave in a year?"
+   ],
+   [
+    "Tell us about a time you failed.",
+    "Tell us about a time you failed."
+   ],
+   [
+    "What was your part in it?",
+    "What was your part in it?"
+   ],
+   [
+    "What did it cost?",
+    "What did it cost?"
+   ],
+   [
+    "What do you do differently now?",
+    "What do you do differently now?"
+   ],
+   [
+    "You have a gap in your experience. Why should we take the risk?",
+    "You have a gap in your experience. Why should we take the risk?"
+   ],
+   [
+    "How long until you are useful?",
+    "How long until you are useful?"
+   ],
+   [
+    "Who would help you learn?",
+    "Who would help you learn?"
+   ],
+   [
+    "Why not hire someone who already knows it?",
+    "Why not hire someone who already knows it?"
+   ],
+   [
+    "What salary do you expect?",
+    "What salary do you expect?"
+   ],
+   [
+    "Is that fixed?",
+    "Is that fixed?"
+   ],
+   [
+    "Why are you worth that?",
+    "Why are you worth that?"
+   ],
+   [
+    "What if we offer less?",
+    "What if we offer less?"
+   ],
+   [
+    "Tell us about a time something went wrong.",
+    "Tell us about a time something went wrong."
+   ],
+   [
+    "You called a backup. How did you have one ready?",
+    "You called a backup. How did you have one ready?"
+   ],
+   [
+    "Give us one more example of that planning.",
+    "Give us one more example of that planning."
+   ]
+  ],
+  "me": [
+   [
+    "Hello, I’m Sofia. I’ve spent three years running events, and I want to bring that calm to your team.",
+    "Hello, I'm Sofia. I've spent three years running events, and I want to bring that calm to your team."
+   ],
+   [
+    "A speaker cancelled an hour before the show. I moved the panel up and called a backup.",
+    "A speaker cancelled an hour before the show. I moved the panel up and called a backup."
+   ],
+   [
+    "I always plan for things like that.",
+    "I always plan for things like that."
+   ],
+   [
+    "I keep a list of three local speakers for every event. I’ve used it twice.",
+    "I keep a list of three local speakers for every event. I've used it twice."
+   ]
+  ]
+ },
+ "classtalk": {
+  "ask": [
+   [
+    "Can you explain that last part again, more simply?",
+    "Can you explain that last part again, more simply?"
+   ],
+   [
+    "Can you give an example from daily life?",
+    "Can you give an example from daily life?"
+   ],
+   [
+    "So what is the one-line version?",
+    "So what is the one-line version?"
+   ],
+   [
+    "How would you explain it to a ten-year-old?",
+    "How would you explain it to a ten-year-old?"
+   ],
+   [
+    "Why did you choose {topic}?",
+    "Why did you choose this topic?"
+   ],
+   [
+    "What surprised you most?",
+    "What surprised you most?"
+   ],
+   [
+    "What was the hardest part to research?",
+    "What was the hardest part to research?"
+   ],
+   [
+    "What would you look at next?",
+    "What would you look at next?"
+   ],
+   [
+    "Where did you get your information?",
+    "Where did you get your information?"
+   ],
+   [
+    "How recent is that source?",
+    "How recent is that source?"
+   ],
+   [
+    "Did you check it against another one?",
+    "Did you check it against another one?"
+   ],
+   [
+    "Do any sources disagree?",
+    "Do any sources disagree?"
+   ],
+   [
+    "What's the weakest part of your argument?",
+    "What's the weakest part of your argument?"
+   ],
+   [
+    "Why did you leave it in?",
+    "Why did you leave it in?"
+   ],
+   [
+    "How would you fix it?",
+    "How would you fix it?"
+   ],
+   [
+    "Does it change your conclusion?",
+    "Does it change your conclusion?"
+   ],
+   [
+    "I don't agree with your main point. Convince me.",
+    "I don't agree with your main point. Convince me."
+   ],
+   [
+    "That is an opinion. Where is the fact?",
+    "That is an opinion. Where is the fact?"
+   ],
+   [
+    "What would prove you wrong?",
+    "What would prove you wrong?"
+   ],
+   [
+    "So are you still sure?",
+    "So are you still sure?"
+   ],
+   [
+    "What did you find?",
+    "What did you find?"
+   ],
+   [
+    "How do you know it was the later start?",
+    "How do you know it was the later start?"
+   ],
+   [
+    "Are you sure nothing else changed?",
+    "Are you sure nothing else changed?"
+   ]
+  ],
+  "me": [
+   [
+    "Good morning. Our group asked one question: do students learn better when the day starts later?",
+    "Good morning. Our group asked one question: do students learn better when the day starts later?"
+   ],
+   [
+    "Attendance went up when class started an hour later.",
+    "Attendance went up when class started an hour later."
+   ],
+   [
+    "Um, I think because nothing else really changed.",
+    "Um, I think because nothing else really changed."
+   ],
+   [
+    "The teacher and the subject stayed the same. The weather didn’t, so we’d test it again in winter.",
+    "The teacher and the subject stayed the same. The weather didn't, so we'd test it again in winter."
+   ]
+  ]
+ },
+ "viva": {
+  "ask": [
+   [
+    "Summarise your work in one minute.",
+    "Summarise your work in one minute."
+   ],
+   [
+    "Now in one sentence.",
+    "Now in one sentence."
+   ],
+   [
+    "Which part is your own contribution?",
+    "Which part is your own contribution?"
+   ],
+   [
+    "Who would use it?",
+    "Who would use it?"
+   ],
+   [
+    "Why did you choose this method?",
+    "Why did you choose this method?"
+   ],
+   [
+    "What else did you consider?",
+    "What else did you consider?"
+   ],
+   [
+    "Why did you reject it?",
+    "Why did you reject it?"
+   ],
+   [
+    "What error does your method bring in?",
+    "What error does your method bring in?"
+   ],
+   [
+    "What is new here?",
+    "What is new here?"
+   ],
+   [
+    "Has anyone done something close?",
+    "Has anyone done something close?"
+   ],
+   [
+    "How is yours different?",
+    "How is yours different?"
+   ],
+   [
+    "Is that difference enough?",
+    "Is that difference enough?"
+   ],
+   [
+    "Your sample looks small. Can you trust the result?",
+    "Your sample looks small. Can you trust the result?"
+   ],
+   [
+    "How did you choose that size?",
+    "How did you choose that size?"
+   ],
+   [
+    "What would a bigger sample change?",
+    "What would a bigger sample change?"
+   ],
+   [
+    "Would you still publish it?",
+    "Would you still publish it?"
+   ],
+   [
+    "What would you do differently if you started again?",
+    "What would you do differently if you started again?"
+   ],
+   [
+    "Why did you not do that?",
+    "Why did you not do that?"
+   ],
+   [
+    "When did you realise it?",
+    "When did you realise it?"
+   ],
+   [
+    "Does it weaken your conclusion?",
+    "Does it weaken your conclusion?"
+   ],
+   [
+    "Why did you choose only twelve shops?",
+    "Why did you choose only twelve shops?"
+   ],
+   [
+    "Can twelve shops tell us about all small shops?",
+    "Can twelve shops tell us about all small shops?"
+   ],
+   [
+    "Useful in what way?",
+    "Useful in what way?"
+   ]
+  ],
+  "me": [
+   [
+    "Thank you. My thesis looks at how small shops set their prices when a supermarket opens nearby.",
+    "Thank you. My thesis looks at how small shops set their prices when a supermarket opens nearby."
+   ],
+   [
+    "I wanted to sit in each shop for a full day. Twelve was what I could do well.",
+    "I wanted to sit in each shop for a full day. Twelve was what I could do well."
+   ],
+   [
+    "I guess not really, but it’s still useful.",
+    "I guess not really, but it's still useful."
+   ],
+   [
+    "It shows how owners decide. The next study can test that on two hundred shops.",
+    "It shows how owners decide. The next study can test that on two hundred shops."
+   ]
+  ]
+ },
+ "placement": {
+  "ask": [
+   [
+    "Introduce yourself.",
+    "Introduce yourself."
+   ],
+   [
+    "That is on your CV. What is not on it?",
+    "That is on your CV. What is not on it?"
+   ],
+   [
+    "What do your friends say about you?",
+    "What do your friends say about you?"
+   ],
+   [
+    "Why should I remember you?",
+    "Why should I remember you?"
+   ],
+   [
+    "Explain your final-year project.",
+    "Explain your final-year project."
+   ],
+   [
+    "What was your part, exactly?",
+    "What was your part, exactly?"
+   ],
+   [
+    "What broke, and how did you fix it?",
+    "What broke, and how did you fix it?"
+   ],
+   [
+    "How would you make it handle a thousand users?",
+    "How would you make it handle a thousand users?"
+   ],
+   [
+    "What is your biggest weakness?",
+    "What is your biggest weakness?"
+   ],
+   [
+    "That sounds like a strength. Give me a real one.",
+    "That sounds like a strength. Give me a real one."
+   ],
+   [
+    "When did it last hurt you?",
+    "When did it last hurt you?"
+   ],
+   [
+    "What are you doing about it?",
+    "What are you doing about it?"
+   ],
+   [
+    "Your grades dropped in one term. Why?",
+    "Your grades dropped in one term. Why?"
+   ],
+   [
+    "Did you ask anyone for help?",
+    "Did you ask anyone for help?"
+   ],
+   [
+    "What changed after that?",
+    "What changed after that?"
+   ],
+   [
+    "Would it happen here under pressure?",
+    "Would it happen here under pressure?"
+   ],
+   [
+    "Would you move to another city and work shifts?",
+    "Would you move to another city and work shifts?"
+   ],
+   [
+    "For how long?",
+    "For how long?"
+   ],
+   [
+    "What would you leave behind?",
+    "What would you leave behind?"
+   ],
+   [
+    "So is that a yes?",
+    "So is that a yes?"
+   ],
+   [
+    "Which tool are you most proud of?",
+    "Which tool are you most proud of?"
+   ],
+   [
+    "Six hundred students. What broke first?",
+    "Six hundred students. What broke first?"
+   ],
+   [
+    "What exactly did you change on the server?",
+    "What exactly did you change on the server?"
+   ]
+  ],
+  "me": [
+   [
+    "Good afternoon. I’m Lucas, final year, computer science. I build small tools that people around me use.",
+    "Good afternoon. I'm Lucas, final year, computer science. I build small tools that people around me use."
+   ],
+   [
+    "A menu app for the campus café. Six hundred students open it every day.",
+    "A menu app for the campus café. Six hundred students open it every day."
+   ],
+   [
+    "Some server things, but it’s okay now.",
+    "Some server things, but it's okay now."
+   ],
+   [
+    "I saved the menu on each phone, so the server gets one request a day, not fifty.",
+    "I saved the menu on each phone, so the server gets one request a day, not fifty."
+   ]
+  ]
+ },
+ "gd": {
+  "ask": [
+   [
+    "I don't agree with you at all.",
+    "I don't agree with you at all."
+   ],
+   [
+    "You are repeating yourself.",
+    "You are repeating yourself."
+   ],
+   [
+    "Can you give one example?",
+    "Can you give one example?"
+   ],
+   [
+    "That example is very old.",
+    "That example is very old."
+   ],
+   [
+    "You've been quiet. What do you think?",
+    "You've been quiet. What do you think?"
+   ],
+   [
+    "Why do you think that?",
+    "Why do you think that?"
+   ],
+   [
+    "Is that not what they just said?",
+    "Is that not what they just said?"
+   ],
+   [
+    "So which side are you on?",
+    "So which side are you on?"
+   ],
+   [
+    "Let me finish my point first.",
+    "Let me finish my point first."
+   ],
+   [
+    "You cut me off just now.",
+    "You cut me off just now."
+   ],
+   [
+    "What was your point, then?",
+    "What was your point, then?"
+   ],
+   [
+    "Can you say it in one line?",
+    "Can you say it in one line?"
+   ],
+   [
+    "Can you sum up what the group has said?",
+    "Can you sum up what the group has said?"
+   ],
+   [
+    "You left out the other side.",
+    "You left out the other side."
+   ],
+   [
+    "Where did we disagree?",
+    "Where did we disagree?"
+   ],
+   [
+    "So what is our conclusion?",
+    "So what is our conclusion?"
+   ],
+   [
+    "What’s the one clear rule?",
+    "What's the one clear rule?"
+   ],
+   [
+    "Who checks that they stay face down?",
+    "Who checks that they stay face down?"
+   ],
+   [
+    "And when someone isn’t responsible?",
+    "And when someone isn't responsible?"
+   ]
+  ],
+  "me": [
+   [
+    "I’d like to start. I think phones belong in class, with one clear rule about when to use them.",
+    "I'd like to start. I think phones belong in class, with one clear rule about when to use them."
+   ],
+   [
+    "Phones stay face down until the teacher starts an activity.",
+    "Phones stay face down until the teacher starts an activity."
+   ],
+   [
+    "Everyone should just be responsible.",
+    "Everyone should just be responsible."
+   ],
+   [
+    "They leave the phone at the front for that class. No argument, no report.",
+    "They leave the phone at the front for that class. No argument, no report."
+   ]
+  ]
+ },
+ "firstday": {
+  "ask": [
+   [
+    "Will this be in the exam?",
+    "Will this be in the exam?"
+   ],
+   [
+    "So can we skip the rest?",
+    "So can we skip the rest?"
+   ],
+   [
+    "How many points is it?",
+    "How many points is it?"
+   ],
+   [
+    "Then why are we learning it?",
+    "Then why are we learning it?"
+   ],
+   [
+    "Can we go out early today?",
+    "Can we go out early today?"
+   ],
+   [
+    "Last year our teacher let us.",
+    "Last year our teacher let us."
+   ],
+   [
+    "Just five minutes?",
+    "Just five minutes?"
+   ],
+   [
+    "Please?",
+    "Please?"
+   ],
+   [
+    "Are you strict?",
+    "Are you strict?"
+   ],
+   [
+    "What if we forget our homework?",
+    "What if we forget our homework?"
+   ],
+   [
+    "Do you shout?",
+    "Do you shout?"
+   ],
+   [
+    "What if someone else made the noise?",
+    "What if someone else made the noise?"
+   ],
+   [
+    "This is boring. Why do we need {topic}?",
+    "This is boring. Why do we need this subject?"
+   ],
+   [
+    "My father never uses it.",
+    "My father never uses it."
+   ],
+   [
+    "Can we watch a video instead?",
+    "Can we watch a video instead?"
+   ],
+   [
+    "Can you make it fun, then?",
+    "Can you make it fun, then?"
+   ],
+   [
+    "Our last teacher explained it better.",
+    "Our last teacher explained it better."
+   ],
+   [
+    "Can she come back?",
+    "Can she come back?"
+   ],
+   [
+    "She did it a different way.",
+    "She did it a different way."
+   ],
+   [
+    "Which way is right, then?",
+    "Which way is right, then?"
+   ],
+   [
+    "Miss, will it be a real volcano?",
+    "Miss, will it be a real volcano?"
+   ],
+   [
+    "Can we make a mess too?",
+    "Can we make a mess too?"
+   ],
+   [
+    "Does “maybe” mean no?",
+    "Does \"maybe\" mean no?"
+   ]
+  ],
+  "me": [
+   [
+    "Good morning! I’m Miss Clara. By Friday I’ll know all your names, and you’ll know how to make a volcano.",
+    "Good morning! I'm Miss Clara. By Friday I'll know all your names, and you'll know how to make a volcano."
+   ],
+   [
+    "A small one, on this table. It will make a real mess.",
+    "A small one, on this table. It will make a real mess."
+   ],
+   [
+    "Maybe, we’ll see.",
+    "Maybe, we'll see."
+   ],
+   [
+    "It means yes, if everyone helps clean up. Deal?",
+    "It means yes, if everyone helps clean up. Deal?"
+   ]
+  ]
+ },
+ "lesson": {
+  "ask": [
+   [
+    "I didn't understand. Can you explain it again?",
+    "I didn't understand. Can you explain it again?"
+   ],
+   [
+    "I still do not get it.",
+    "I still do not get it."
+   ],
+   [
+    "Can you draw it?",
+    "Can you draw it?"
+   ],
+   [
+    "Can you use an easier example?",
+    "Can you use an easier example?"
+   ],
+   [
+    "Can you give a real example?",
+    "Can you give a real example?"
+   ],
+   [
+    "Does it always work like that?",
+    "Does it always work like that?"
+   ],
+   [
+    "What if it is the other way round?",
+    "What if it is the other way round?"
+   ],
+   [
+    "Have you seen it yourself?",
+    "Have you seen it yourself?"
+   ],
+   [
+    "The book says something else. Who is right?",
+    "The book says something else. Who is right?"
+   ],
+   [
+    "So is the book wrong?",
+    "So is the book wrong?"
+   ],
+   [
+    "What do I write in the exam?",
+    "What do I write in the exam?"
+   ],
+   [
+    "Can you show me where it says that?",
+    "Can you show me where it says that?"
+   ],
+   [
+    "What happens if we don't follow that rule?",
+    "What happens if we don't follow that rule?"
+   ],
+   [
+    "Who made the rule?",
+    "Who made the rule?"
+   ],
+   [
+    "Is there an exception?",
+    "Is there an exception?"
+   ],
+   [
+    "Then why do we learn it?",
+    "Then why do we learn it?"
+   ],
+   [
+    "Nobody at the back can hear you.",
+    "Nobody at the back can hear you."
+   ],
+   [
+    "Still cannot hear.",
+    "Still cannot hear."
+   ],
+   [
+    "Can you say it all again?",
+    "Can you say it all again?"
+   ],
+   [
+    "Can we sit in front?",
+    "Can we sit in front?"
+   ],
+   [
+    "Why can’t we make our own food like that?",
+    "Why can't we make our own food like that?"
+   ],
+   [
+    "So what about leaves that aren’t green?",
+    "So what about leaves that aren't green?"
+   ],
+   [
+    "Can you give us the simple version?",
+    "Can you give us the simple version?"
+   ]
+  ],
+  "me": [
+   [
+    "Today, one idea: plants make their own food. You’ll leave knowing the three things they need.",
+    "Today, one idea: plants make their own food. You'll leave knowing the three things they need."
+   ],
+   [
+    "Our skin has nothing to catch sunlight with. Leaves do. It’s the green part.",
+    "Our skin has nothing to catch sunlight with. Leaves do. It's the green part."
+   ],
+   [
+    "That’s a bit complicated.",
+    "That's a bit complicated."
+   ],
+   [
+    "The green is still there, hiding under the red. Like paint over a wall.",
+    "The green is still there, hiding under the red. Like paint over a wall."
+   ]
+  ]
+ },
+ "parents": {
+  "ask": [
+   [
+    "How is my child doing compared to the others?",
+    "How is my child doing compared to the others?"
+   ],
+   [
+    "So is that below average?",
+    "So is that below average?"
+   ],
+   [
+    "Who is the best in the class?",
+    "Who is the best in the class?"
+   ],
+   [
+    "Should we be worried?",
+    "Should we be worried?"
+   ],
+   [
+    "What can we do at home?",
+    "What can we do at home?"
+   ],
+   [
+    "We both work late. What then?",
+    "We both work late. What then?"
+   ],
+   [
+    "Should we get a tutor?",
+    "Should we get a tutor?"
+   ],
+   [
+    "How long before we see a change?",
+    "How long before we see a change?"
+   ],
+   [
+    "He says you do not like him. Is that true?",
+    "He says you do not like him. Is that true?"
+   ],
+   [
+    "Then why would he say it?",
+    "Then why would he say it?"
+   ],
+   [
+    "Did something happen in class?",
+    "Did something happen in class?"
+   ],
+   [
+    "What will you do about it?",
+    "What will you do about it?"
+   ],
+   [
+    "Why are we only hearing about this now?",
+    "Why are we only hearing about this now?"
+   ],
+   [
+    "When did you first notice?",
+    "When did you first notice?"
+   ],
+   [
+    "Who else knew?",
+    "Who else knew?"
+   ],
+   [
+    "How will you keep us informed?",
+    "How will you keep us informed?"
+   ],
+   [
+    "His grades fell after you took over. Explain that.",
+    "His grades fell after you took over. Explain that."
+   ],
+   [
+    "So it is the method?",
+    "So it is the method?"
+   ],
+   [
+    "Can he change classes?",
+    "Can he change classes?"
+   ],
+   [
+    "Should we speak to the principal?",
+    "Should we speak to the principal?"
+   ],
+   [
+    "Why have his grades dropped?",
+    "Why have his grades dropped?"
+   ],
+   [
+    "Runs out of time? What are you doing about it?",
+    "Runs out of time? What are you doing about it?"
+   ],
+   [
+    "Which things? We’d like to help at home.",
+    "Which things? We'd like to help at home."
+   ]
+  ],
+  "me": [
+   [
+    "Thank you for coming. I’ll start with what Leo does well, and then one thing we can work on together.",
+    "Thank you for coming. I'll start with what Leo does well, and then one thing we can work on together."
+   ],
+   [
+    "He knows the answers when I ask him. He runs out of time on paper.",
+    "He knows the answers when I ask him. He runs out of time on paper."
+   ],
+   [
+    "We’re trying a few things.",
+    "We're trying a few things."
+   ],
+   [
+    "Ten minutes of timed practice, twice a week. I’ll send you the first sheet tonight.",
+    "Ten minutes of timed practice, twice a week. I'll send you the first sheet tonight."
+   ]
+  ]
+ },
+ "demo": {
+  "ask": [
+   [
+    "How would you teach this to a slower learner?",
+    "How would you teach this to a slower learner?"
+   ],
+   [
+    "And the fastest child in the same room?",
+    "And the fastest child in the same room?"
+   ],
+   [
+    "With forty children?",
+    "With forty children?"
+   ],
+   [
+    "How would you know it worked?",
+    "How would you know it worked?"
+   ],
+   [
+    "Why do you want to teach?",
+    "Why do you want to teach?"
+   ],
+   [
+    "Why at this school?",
+    "Why at this school?"
+   ],
+   [
+    "What if the pay is better elsewhere?",
+    "What if the pay is better elsewhere?"
+   ],
+   [
+    "Where will you be in five years?",
+    "Where will you be in five years?"
+   ],
+   [
+    "A child refuses to work. What do you do?",
+    "A child refuses to work. What do you do?"
+   ],
+   [
+    "She still refuses.",
+    "She still refuses."
+   ],
+   [
+    "The others start laughing.",
+    "The others start laughing."
+   ],
+   [
+    "When do you call the parents?",
+    "When do you call the parents?"
+   ],
+   [
+    "Your lesson ran over time. What would you cut?",
+    "Your lesson ran over time. What would you cut?"
+   ],
+   [
+    "Why was it there at all?",
+    "Why was it there at all?"
+   ],
+   [
+    "What must stay?",
+    "What must stay?"
+   ],
+   [
+    "How do you plan your time?",
+    "How do you plan your time?"
+   ],
+   [
+    "Why no board?",
+    "Why no board?"
+   ],
+   [
+    "What do you do with a child who still doesn’t get it?",
+    "What do you do with a child who still doesn't get it?"
+   ],
+   [
+    "In the same way, again?",
+    "In the same way, again?"
+   ]
+  ],
+  "me": [
+   [
+    "Good morning. I’ll teach fractions with one pizza and no board. Please be my class for five minutes.",
+    "Good morning. I'll teach fractions with one pizza and no board. Please be my class for five minutes."
+   ],
+   [
+    "They need to hold a half before they write one.",
+    "They need to hold a half before they write one."
+   ],
+   [
+    "I explain it again until they do.",
+    "I explain it again until they do."
+   ],
+   [
+    "No. I ask them to share the pizza with a friend. Then they tell me what happened.",
+    "No. I ask them to share the pizza with a friend. Then they tell me what happened."
+   ]
+  ]
+ },
+ "liveset": {
+  "ask": [
+   [
+    "We love this one!",
+    "We love this one!"
+   ],
+   [
+    "Play the hook again!",
+    "Play the hook again!"
+   ],
+   [
+    "Louder!",
+    "Louder!"
+   ],
+   [
+    "Sing something we know!",
+    "Sing something we know!"
+   ],
+   [
+    "Tell us about the bus!",
+    "Tell us about the bus!"
+   ],
+   [
+    "What did the driver sing?",
+    "What did the driver sing?"
+   ],
+   [
+    "Make it up, then!",
+    "Make it up, then!"
+   ]
+  ],
+  "me": [
+   [
+    "Good evening! I’m Maya. I wrote this first song on a night bus to Lisbon.",
+    "Good evening! I'm Maya. I wrote this first song on a night bus to Lisbon."
+   ],
+   [
+    "It broke down at three in the morning. The driver sang to keep us awake.",
+    "It broke down at three in the morning. The driver sang to keep us awake."
+   ],
+   [
+    "Um, I don’t really remember.",
+    "Um, I don't really remember."
+   ],
+   [
+    "Fine! He sang it like this, and you’re going to sing it back to me.",
+    "Fine! He sang it like this, and you're going to sing it back to me."
+   ]
+  ]
+ },
+ "standupset": {
+  "ask": [
+   [
+    "So true!",
+    "So true!"
+   ],
+   [
+    "Same here!",
+    "Same here!"
+   ],
+   [
+    "Say that again!",
+    "Say that again!"
+   ],
+   [
+    "My uncle is funnier!",
+    "My uncle is funnier!"
+   ],
+   [
+    "Did you get the job?",
+    "Did you get the job?"
+   ],
+   [
+    "It’s December!",
+    "It's December!"
+   ],
+   [
+    "Don’t say sorry! Call them!",
+    "Don't say sorry! Call them!"
+   ]
+  ],
+  "me": [
+   [
+    "Hi. My family thinks I’m in London for a job interview. So if my uncle is here, the interview is going great.",
+    "Hi. My family thinks I'm in London for a job interview. So if my uncle is here, the interview is going great."
+   ],
+   [
+    "They said they’d call me. That was in March.",
+    "They said they'd call me. That was in March."
+   ],
+   [
+    "Yeah, I know, sorry.",
+    "Yeah, I know, sorry."
+   ],
+   [
+    "I did. My uncle picked up. He got the job.",
+    "I did. My uncle picked up. He got the job."
+   ]
+  ]
+ },
+ "audition": {
+  "ask": [
+   [
+    "Tell us a little about yourself.",
+    "Tell us a little about yourself."
+   ],
+   [
+    "What have you done recently?",
+    "What have you done recently?"
+   ],
+   [
+    "Who trained you?",
+    "Who trained you?"
+   ],
+   [
+    "What do you do when you are not working?",
+    "What do you do when you are not working?"
+   ],
+   [
+    "Can you do it again, but angrier?",
+    "Can you do it again, but angrier?"
+   ],
+   [
+    "Now say it as a whisper.",
+    "Now say it as a whisper."
+   ],
+   [
+    "Now as if you are lying.",
+    "Now as if you are lying."
+   ],
+   [
+    "Which one was right?",
+    "Which one was right?"
+   ],
+   [
+    "Why did you choose this piece?",
+    "Why did you choose this piece?"
+   ],
+   [
+    "What does the character want?",
+    "What does the character want?"
+   ],
+   [
+    "What is she hiding?",
+    "What is she hiding?"
+   ],
+   [
+    "How are you like her?",
+    "How are you like her?"
+   ],
+   [
+    "We've seen this piece four times today. Surprise us.",
+    "We've seen this piece four times today. Surprise us."
+   ],
+   [
+    "That was the same.",
+    "That was the same."
+   ],
+   [
+    "Do it without words.",
+    "Do it without words."
+   ],
+   [
+    "Do you have something else?",
+    "Do you have something else?"
+   ],
+   [
+    "You're not what we had in mind. Why you?",
+    "You're not what we had in mind. Why you?"
+   ],
+   [
+    "Can you change your look?",
+    "Can you change your look?"
+   ],
+   [
+    "Have you played anything like it?",
+    "Have you played anything like it?"
+   ],
+   [
+    "Are you free for the whole schedule?",
+    "Are you free for the whole schedule?"
+   ],
+   [
+    "Why did you choose the father?",
+    "Why did you choose the father?"
+   ],
+   [
+    "Can you do it again, but he isn’t scared at all?",
+    "Can you do it again, but he isn't scared at all?"
+   ],
+   [
+    "What would you change?",
+    "What would you change?"
+   ]
+  ],
+  "me": [
+   [
+    "Hello, I’m Noah. I’ll be reading the father’s speech from the second scene.",
+    "Hello, I'm Noah. I'll be reading the father's speech from the second scene."
+   ],
+   [
+    "He never says he’s scared. I wanted to see if you could hear it anyway.",
+    "He never says he's scared. I wanted to see if you could hear it anyway."
+   ],
+   [
+    "Okay, I can try that, I guess.",
+    "Okay, I can try that, I guess."
+   ],
+   [
+    "I’d slow down and look at my son, not the floor.",
+    "I'd slow down and look at my son, not the floor."
+   ]
+  ]
+ },
+ "press": {
+  "ask": [
+   [
+    "What is {topic} about?",
+    "What is your new work about?"
+   ],
+   [
+    "In five words?",
+    "In five words?"
+   ],
+   [
+    "Who is it for?",
+    "Who is it for?"
+   ],
+   [
+    "Is it about someone real?",
+    "Is it about someone real?"
+   ],
+   [
+    "Who are your influences?",
+    "Who are your influences?"
+   ],
+   [
+    "What did you take from them?",
+    "What did you take from them?"
+   ],
+   [
+    "Where do you sound different?",
+    "Where do you sound different?"
+   ],
+   [
+    "Some would call that copying.",
+    "Some would call that copying."
+   ],
+   [
+    "The reviews were mixed. Did that hurt?",
+    "The reviews were mixed. Did that hurt?"
+   ],
+   [
+    "Which one was the worst?",
+    "Which one was the worst?"
+   ],
+   [
+    "Were they right?",
+    "Were they right?"
+   ],
+   [
+    "Did you change anything?",
+    "Did you change anything?"
+   ],
+   [
+    "There's a rumour about you and your old band. Is it true?",
+    "There's a rumour about you and your old band. Is it true?"
+   ],
+   [
+    "So you are not denying it?",
+    "So you are not denying it?"
+   ],
+   [
+    "When did you last speak?",
+    "When did you last speak?"
+   ],
+   [
+    "Our readers want to know.",
+    "Our readers want to know."
+   ],
+   [
+    "Do you actually make a living from this?",
+    "Do you actually make a living from this?"
+   ],
+   [
+    "What else do you do?",
+    "What else do you do?"
+   ],
+   [
+    "Would you tell a child to do it?",
+    "Would you tell a child to do it?"
+   ],
+   [
+    "When would you stop?",
+    "When would you stop?"
+   ],
+   [
+    "Why did you move back home?",
+    "Why did you move back home?"
+   ],
+   [
+    "Are her songs on the album?",
+    "Are her songs on the album?"
+   ],
+   [
+    "“Sort of”? How will we recognise them?",
+    "\"Sort of\"? How will we recognise them?"
+   ]
+  ],
+  "me": [
+   [
+    "Hi everyone. The new album is out on Friday. It’s nine songs about moving back home.",
+    "Hi everyone. The new album is out on Friday. It's nine songs about moving back home."
+   ],
+   [
+    "My grandmother was losing her memory. I wanted to write down her songs first.",
+    "My grandmother was losing her memory. I wanted to write down her songs first."
+   ],
+   [
+    "Sort of, in a way.",
+    "Sort of, in a way."
+   ],
+   [
+    "Track four starts with her voice. I recorded it in her kitchen.",
+    "Track four starts with her voice. I recorded it in her kitchen."
+   ]
+  ]
+ }
+}
